@@ -229,9 +229,9 @@ CloudsResult draw_altocumulus_clouds(
     const uint primary_steps_zenith = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z / 2;
 #elif defined TURBO_CLOUDS_OPT
     const uint primary_steps_horizon
-        = uint(max(8, (CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H * 3) / 4));
+        = uint(max(6, (CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H * 2) / 3));
     const uint primary_steps_zenith
-        = uint(max(5, (CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z * 5) / 6));
+        = uint(max(4, (CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z * 2) / 3));
 #else
     const uint primary_steps_horizon = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H;
     const uint primary_steps_zenith = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z;

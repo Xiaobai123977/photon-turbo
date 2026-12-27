@@ -95,6 +95,9 @@ mat2x3 raymarch_air_fog(
         float(air_fog_min_step_count) + air_fog_step_count_growth * ray_length
     );
     step_count = min(step_count, air_fog_max_step_count);
+#ifdef TURBO_FOG_OPT
+    step_count = max(4u, (step_count + 1u) / 2u);
+#endif
 
     float step_length = ray_length * rcp(float(step_count));
 

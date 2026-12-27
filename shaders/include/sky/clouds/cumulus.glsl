@@ -195,7 +195,12 @@ vec2 clouds_cumulus_scattering(
     float phase = clouds_phase_single(cos_theta);
     vec3 phase_g = pow(vec3(0.6, 0.9, 0.3), vec3(1.0 + light_optical_depth));
 
-    for (uint i = 0u; i < 8u; ++i) {
+#ifdef TURBO_CLOUDS_OPT
+    const uint scattering_octaves = 5u;
+#else
+    const uint scattering_octaves = 8u;
+#endif
+    for (uint i = 0u; i < scattering_octaves; ++i) {
         scattering.x += scatter_amount
             * exp(-extinct_amount * light_optical_depth) * phase
             * (1.0 - 0.5 * clouds_params.l0_shadow);
@@ -237,9 +242,9 @@ CloudsResult draw_cumulus_clouds(
     const uint primary_steps_zenith = CLOUDS_CUMULUS_PRIMARY_STEPS_Z / 2;
 #elif defined TURBO_CLOUDS_OPT
     const uint primary_steps_horizon
-        = uint(max(24, (CLOUDS_CUMULUS_PRIMARY_STEPS_H * 7) / 10));
+        = uint(max(16, CLOUDS_CUMULUS_PRIMARY_STEPS_H / 2));
     const uint primary_steps_zenith
-        = uint(max(14, (CLOUDS_CUMULUS_PRIMARY_STEPS_Z * 4) / 5));
+        = uint(max(10, (CLOUDS_CUMULUS_PRIMARY_STEPS_Z * 3) / 5));
 #else
     const uint primary_steps_horizon = CLOUDS_CUMULUS_PRIMARY_STEPS_H;
     const uint primary_steps_zenith = CLOUDS_CUMULUS_PRIMARY_STEPS_Z;

@@ -29,7 +29,7 @@ const float shadow_map_pixel_size = rcp(float(shadow_map_res));
 vec2 blocker_search(vec3 scene_pos, float dither, bool has_sss) {
     int step_count = has_sss ? SSS_STEPS : 3;
 #ifdef TURBO_LIGHTING_OPT
-    if (!has_sss && length(scene_pos) > 96.0) {
+    if (!has_sss) {
         step_count = 2;
     }
 #endif
@@ -117,6 +117,9 @@ vec3 shadow_pcf(
     int step_count
         = int(SHADOW_PCF_STEPS_MIN + SHADOW_PCF_STEPS_SCALE * filter_scale);
     step_count = min(step_count, SHADOW_PCF_STEPS_MAX);
+#ifdef TURBO_LIGHTING_OPT
+    step_count = max(4, (step_count + 1) / 2);
+#endif
 
     float shadow = 0.0;
 

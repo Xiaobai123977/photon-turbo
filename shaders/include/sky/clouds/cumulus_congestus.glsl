@@ -237,7 +237,7 @@ CloudsResult draw_cumulus_congestus_clouds(
 
 #ifdef TURBO_CLOUDS_OPT
     const uint primary_steps
-        = uint(max(14, (CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS * 3) / 4));
+        = uint(max(12, (CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS * 3) / 5));
     const uint lighting_steps
         = uint(min(CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS, 4));
     const uint ambient_steps

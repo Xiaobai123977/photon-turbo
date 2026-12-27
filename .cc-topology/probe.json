@@ -56,6 +56,11 @@
       "name": "ultra-turbo-profile-and-zip-validation",
       "status": "passed",
       "note": "Added profile.ultra_turbo, [turbo] menu, zh_CN/en_US localization, fixed cloud step_growth distance preservation and non-const GLSL 450 compliance; all 10 modified GLSL/config files passed static validation and packaged into D:/mods/photon_turbo.zip."
+    },
+    {
+      "name": "ultra-turbo-v2-static-and-zip",
+      "status": "passed",
+      "note": "v2 reverted 4x4x4 floodfill to coalesced 32x1x1, set shadowDistance=80, shadowMapResolution=1536, VOXEL_VOLUME_SIZE=64, GTAO_SLICES=1, WATER_WAVE_ITERATIONS=2, SHADOW_SSRT_STEPS=6, halved VL & PCF steps globally, cut cumulus primary steps 50% and multi-scattering octaves 8->5. All 10 files passed static validation and rebuilt D:/mods/photon_turbo.zip."
     }
   ],
   "passes": {}
