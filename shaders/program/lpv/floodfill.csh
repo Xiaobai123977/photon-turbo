@@ -11,8 +11,25 @@
 
 #include "/include/global.glsl"
 
+#ifdef TURBO_LPV_OPT
+layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
+#else
 layout(local_size_x = 32) in;
+#endif
 
+#ifdef TURBO_LPV_OPT
+#if VOXEL_VOLUME_SIZE == 64
+const ivec3 workGroups = ivec3(16, 16, 16);
+#elif VOXEL_VOLUME_SIZE == 96
+const ivec3 workGroups = ivec3(24, 24, 24);
+#elif VOXEL_VOLUME_SIZE == 128
+const ivec3 workGroups = ivec3(32, 32, 32);
+#elif VOXEL_VOLUME_SIZE == 256
+const ivec3 workGroups = ivec3(64, 64, 64);
+#elif VOXEL_VOLUME_SIZE == 512
+const ivec3 workGroups = ivec3(128, 128, 128);
+#endif
+#else
 #if VOXEL_VOLUME_SIZE == 64
 const ivec3 workGroups = ivec3(2, 64, 64);
 #elif VOXEL_VOLUME_SIZE == 96
@@ -23,6 +40,7 @@ const ivec3 workGroups = ivec3(4, 128, 128);
 const ivec3 workGroups = ivec3(8, 256, 256);
 #elif VOXEL_VOLUME_SIZE == 512
 const ivec3 workGroups = ivec3(16, 512, 512);
+#endif
 #endif
 
 writeonly uniform image3D light_img_a;
