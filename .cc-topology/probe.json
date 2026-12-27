@@ -46,6 +46,11 @@
       "name": "worker-c-turbo-combination-review",
       "status": "passed",
       "note": "Reviewed both turbo macro branches; disabled branches preserve original operations."
+    },
+    {
+      "name": "worker-b-turbo-clouds-glsl-static",
+      "status": "passed",
+      "note": "Python static checker passed preprocessor nesting and (), [], {} delimiter pairing across cumulus, altocumulus, cumulus_congestus, d1_clouds and d2_clouds_upscaling. GLSL host compilation and GPU image/performance comparison were unavailable; default density evaluation and optical-depth call paths remain behind #else."
     }
   ],
   "passes": {}

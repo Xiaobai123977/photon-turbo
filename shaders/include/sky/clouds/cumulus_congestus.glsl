@@ -33,7 +33,13 @@ float clouds_cumulus_congestus_altitude_shaping(
     return density;
 }
 
+float clouds_cumulus_congestus_density(vec3 pos, bool optical_depth);
+
 float clouds_cumulus_congestus_density(vec3 pos) {
+    return clouds_cumulus_congestus_density(pos, false);
+}
+
+float clouds_cumulus_congestus_density(vec3 pos, bool optical_depth) {
     const float wind_angle = CLOUDS_CUMULUS_WIND_ANGLE * degree;
     const vec2 wind_velocity
         = CLOUDS_CUMULUS_WIND_SPEED * vec2(cos(wind_angle), sin(wind_angle));
@@ -89,11 +95,24 @@ float clouds_cumulus_congestus_density(vec3 pos) {
     // Curl noise used to warp the 3D noise into swirling shapes
     vec3 wind = vec3(wind_velocity * world_age, 0.0).xzy;
 
-    // 3D worley noise for detail
+#ifdef TURBO_CLOUDS_OPT
+    float worley_0;
+    float worley_1;
+    if (optical_depth) {
+        worley_0 = 0.5;
+        worley_1 = 0.5;
+    } else {
+        worley_0
+            = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.2 * wind) * 0.00005).x;
+        worley_1
+            = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.4 * wind) * 0.00023).x;
+    }
+#else
     float worley_0
         = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.2 * wind) * 0.00005).x;
     float worley_1
         = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.4 * wind) * 0.00023).x;
+#endif
 #else
     const float worley_0 = 0.5;
 
@@ -136,9 +155,16 @@ float clouds_cumulus_congestus_optical_depth(
 
     for (uint i = 0u; i < step_count; ++i, ray_pos += ray_step.xyz) {
         ray_step *= step_growth;
+#ifdef TURBO_CLOUDS_OPT
+        optical_depth += clouds_cumulus_congestus_density(
+            ray_pos + ray_step.xyz * dither,
+            true
+        ) * ray_step.w;
+#else
         optical_depth
             += clouds_cumulus_congestus_density(ray_pos + ray_step.xyz * dither)
             * ray_step.w;
+#endif
     }
 
     return optical_depth;
@@ -206,10 +232,17 @@ CloudsResult draw_cumulus_congestus_clouds(
     // ---------------------
 
     const uint primary_steps = CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS;
+#ifdef TURBO_CLOUDS_OPT
+    const uint lighting_steps
+        = uint(min(CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS, 3));
+    const uint ambient_steps
+        = uint(min(CLOUDS_CUMULUS_CONGESTUS_AMBIENT_STEPS, 1));
+    const float min_transmittance = 0.015;
+#else
     const uint lighting_steps = CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS;
     const uint ambient_steps = CLOUDS_CUMULUS_CONGESTUS_AMBIENT_STEPS;
-
     const float min_transmittance = 0.075;
+#endif
 
     const float planet_albedo = 0.4;
     const vec3 sky_dir = vec3(0.0, 1.0, 0.0);
