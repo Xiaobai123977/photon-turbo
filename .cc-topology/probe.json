@@ -31,6 +31,16 @@
       "name": "worker-topology-shallow",
       "status": "untested",
       "note": "Initial worker query reported no topology file before initialization."
+    },
+    {
+      "name": "worker-c-glsl-static-validation",
+      "status": "passed",
+      "note": "Python static validator checked 5 modified GLSL files: conditional directive nesting and delimiter pairing passed; macro-gated edits are balanced. No GPU/Iris compile was available."
+    },
+    {
+      "name": "worker-c-turbo-combination-review",
+      "status": "passed",
+      "note": "Reviewed TURBO_LIGHTING_OPT and TURBO_FOG_OPT branches independently; disabled branches preserve original expressions and operations. Four macro on/off combinations remain syntactically nested."
     }
   ],
   "passes": {}

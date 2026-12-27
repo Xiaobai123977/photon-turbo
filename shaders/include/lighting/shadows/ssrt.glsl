@@ -17,7 +17,13 @@ bool raymarch_shadow(
     float dither,
     out float sss_depth
 ) {
-    const uint step_count = uint(SHADOW_SSRT_STEPS);
+    uint step_count = uint(SHADOW_SSRT_STEPS);
+#ifdef TURBO_LIGHTING_OPT
+    float ray_distance = length(ray_origin_view);
+    if (!has_sss && ray_distance > 96.0) {
+        step_count = max(4u, step_count / 2u);
+    }
+#endif
     const float step_ratio = 2.0; // geometric sample distribution
     const float z_tolerance = 10.0; // assumed thickness in blocks
 

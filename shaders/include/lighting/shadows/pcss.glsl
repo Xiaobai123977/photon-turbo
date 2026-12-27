@@ -28,6 +28,11 @@ const float shadow_map_pixel_size = rcp(float(shadow_map_res));
 
 vec2 blocker_search(vec3 scene_pos, float dither, bool has_sss) {
     int step_count = has_sss ? SSS_STEPS : 3;
+#ifdef TURBO_LIGHTING_OPT
+    if (!has_sss && length(scene_pos) > 96.0) {
+        step_count = 2;
+    }
+#endif
 
     vec3 shadow_view_pos = transform(shadowModelView, scene_pos);
     vec3 shadow_clip_pos = project_ortho(shadowProjection, shadow_view_pos);
@@ -70,6 +75,9 @@ vec3 shadow_basic(vec3 shadow_screen_pos) {
     float depth = texelFetch(shadowtex0, texel, 0).x;
     vec3 color = texelFetch(shadowcolor0, texel, 0).rgb * 4.0;
     float weight = step(depth, shadow_screen_pos.z);
+    if (weight == 0.0) {
+        return vec3(shadow);
+    }
 
     vec3 averageColor = vec3(0.0);
     for (int i = 0; i < 9; ++i) {
