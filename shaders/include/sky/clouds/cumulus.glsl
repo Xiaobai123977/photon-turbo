@@ -34,7 +34,13 @@ float clouds_cumulus_altitude_shaping(float density, float altitude_fraction) {
     return density;
 }
 
+float clouds_cumulus_density(vec3 pos, bool optical_depth);
+
 float clouds_cumulus_density(vec3 pos) {
+    return clouds_cumulus_density(pos, false);
+}
+
+float clouds_cumulus_density(vec3 pos, bool optical_depth) {
     float r = length(pos);
 
 #if defined CLOUDS_USE_LOCAL_COVERAGE_MAP
@@ -76,11 +82,19 @@ float clouds_cumulus_density(vec3 pos) {
 
     pos.xz += cameraPosition.xz * CLOUDS_SCALE + wind.xz;
 
-    // 3D worley noise for detail
-    float worley_0
-        = texture(SAMPLER_WORLEY_BUBBLY, (pos + 0.2 * wind) * 0.0009).x;
-    float worley_1
-        = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.4 * wind) * 0.005).x;
+    // Optical depth only needs the smooth base field; primary marching keeps
+    // both Worley samples for the visible cloud shape.
+    float worley_0;
+    float worley_1;
+    if (optical_depth) {
+        worley_0 = 0.5;
+        worley_1 = 0.5;
+    } else {
+        worley_0
+            = texture(SAMPLER_WORLEY_BUBBLY, (pos + 0.2 * wind) * 0.0009).x;
+        worley_1
+            = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.4 * wind) * 0.005).x;
+    }
 #else
     const float worley_0 = 0.5;
     const float worley_1 = 0.5;
@@ -125,8 +139,15 @@ float clouds_cumulus_optical_depth(
 
     for (uint i = 0u; i < step_count; ++i, ray_pos += ray_step.xyz) {
         ray_step *= step_growth;
+#ifdef TURBO_CLOUDS_OPT
+        optical_depth += clouds_cumulus_density(
+            ray_pos + ray_step.xyz * dither,
+            true
+        ) * ray_step.w;
+#else
         optical_depth += clouds_cumulus_density(ray_pos + ray_step.xyz * dither)
             * ray_step.w;
+#endif
     }
 
     return optical_depth;
@@ -205,10 +226,18 @@ CloudsResult draw_cumulus_clouds(
     const uint primary_steps_horizon = CLOUDS_CUMULUS_PRIMARY_STEPS_H;
     const uint primary_steps_zenith = CLOUDS_CUMULUS_PRIMARY_STEPS_Z;
 #endif
+#ifdef TURBO_CLOUDS_OPT
+    const uint lighting_steps
+        = uint(min(CLOUDS_CUMULUS_LIGHTING_STEPS, 4));
+    const uint ambient_steps
+        = uint(min(CLOUDS_CUMULUS_AMBIENT_STEPS, 2));
+    const float min_transmittance = 0.015;
+#else
     const uint lighting_steps = CLOUDS_CUMULUS_LIGHTING_STEPS;
     const uint ambient_steps = CLOUDS_CUMULUS_AMBIENT_STEPS;
-    const float max_ray_length = 2e4;
     const float min_transmittance = 0.075;
+#endif
+    const float max_ray_length = 2e4;
     const float planet_albedo = 0.4;
     const vec3 sky_dir = vec3(0.0, 1.0, 0.0);
 
