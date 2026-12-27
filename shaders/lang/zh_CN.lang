@@ -5,6 +5,7 @@ profile.medium                         = §a中
 profile.high                           = §b高
 profile.ultra                          = §d极致
 profile.ultra_turbo                    = §6均衡极致
+profile.high_fps                       = §c极速高帧
 
 # Screens
 
@@ -77,6 +78,7 @@ value.INFO.1                           = §a作者: SixthSurge
 value.INFO.2                           = §b作者: SixthSurge
 value.INFO.3                           = §d作者: SixthSurge
 value.INFO.4                           = §6均衡极致优化版
+value.INFO.5                           = §c极速高帧版
 
 # Turbo optimization settings
 

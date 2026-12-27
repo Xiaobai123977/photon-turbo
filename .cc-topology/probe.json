@@ -61,6 +61,11 @@
       "name": "ultra-turbo-v2-static-and-zip",
       "status": "passed",
       "note": "v2 reverted 4x4x4 floodfill to coalesced 32x1x1, set shadowDistance=80, shadowMapResolution=1536, VOXEL_VOLUME_SIZE=64, GTAO_SLICES=1, WATER_WAVE_ITERATIONS=2, SHADOW_SSRT_STEPS=6, halved VL & PCF steps globally, cut cumulus primary steps 50% and multi-scattering octaves 8->5. All 10 files passed static validation and rebuilt D:/mods/photon_turbo.zip."
+    },
+    {
+      "name": "high-fps-profile-validation-and-zip",
+      "status": "passed",
+      "note": "Added profile.high_fps (disables COLORED_LIGHTS, BLOOM, SHADOW_COLOR, SHADOW_VPS, SHADOW_SSRT, secondary cloud layers, water caustics/parallax; keeps hero cumulus clouds, 1024/64 soft shadows with frustum culling, water reflections, volumetric fog, SSAO 6-step); validated all 6 profiles and rebuilt D:/mods/photon_turbo.zip."
     }
   ],
   "passes": {}

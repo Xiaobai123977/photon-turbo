@@ -5,6 +5,7 @@ profile.medium                         = §aMedium
 profile.high                           = §bHigh
 profile.ultra                          = §dUltra
 profile.ultra_turbo                    = §6Ultra Turbo
+profile.high_fps                       = §cHigh FPS
 
 # Screens
 
@@ -81,6 +82,7 @@ value.INFO.1                           = §aby SixthSurge
 value.INFO.2                           = §bby SixthSurge
 value.INFO.3                           = §dby SixthSurge
 value.INFO.4                           = §6Ultra Turbo
+value.INFO.5                           = §cHigh FPS Edition
 
 # Turbo optimization settings
 

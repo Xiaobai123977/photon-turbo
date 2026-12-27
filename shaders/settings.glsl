@@ -532,7 +532,7 @@ const float wetnessHalflife         = 70.0;
 //   Miscellaneous
 // -----------------
 
-  #define INFO 2 // [0 1 2 3 4]
+  #define INFO 2 // [0 1 2 3 4 5]
 
 // Balanced performance optimizations (enabled by the Ultra Turbo profile)
 //#define TURBO_LPV_OPT
