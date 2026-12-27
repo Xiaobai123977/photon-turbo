@@ -31,6 +31,11 @@
       "name": "worker-topology-shallow",
       "status": "untested",
       "note": "Initial worker query reported no topology file before initialization."
+    },
+    {
+      "name": "turbo-lpv-workgroup-static-check",
+      "status": "passed",
+      "note": "Python static check passed for shaders/program/lpv/floodfill.csh: preprocessor and delimiter pairs are balanced; opt-in 4x4x4 and default 32x1x1 layouts both cover VOXEL_VOLUME_SIZE exactly for 64, 96, 128, 256, and 512. LPV frame cadence and sampler parity were left unchanged because previousCameraPosition is one frame old."
     }
   ],
   "passes": {}
