@@ -82,6 +82,7 @@ float clouds_cumulus_density(vec3 pos, bool optical_depth) {
 
     pos.xz += cameraPosition.xz * CLOUDS_SCALE + wind.xz;
 
+#ifdef TURBO_CLOUDS_OPT
     // Optical depth only needs the smooth base field; primary marching keeps
     // both Worley samples for the visible cloud shape.
     float worley_0;
@@ -95,6 +96,13 @@ float clouds_cumulus_density(vec3 pos, bool optical_depth) {
         worley_1
             = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.4 * wind) * 0.005).x;
     }
+#else
+    // 3D worley noise for detail
+    float worley_0
+        = texture(SAMPLER_WORLEY_BUBBLY, (pos + 0.2 * wind) * 0.0009).x;
+    float worley_1
+        = texture(SAMPLER_WORLEY_SWIRLEY, (pos + 0.4 * wind) * 0.005).x;
+#endif
 #else
     const float worley_0 = 0.5;
     const float worley_1 = 0.5;
@@ -128,7 +136,12 @@ float clouds_cumulus_optical_depth(
     float dither,
     const uint step_count
 ) {
+#ifdef TURBO_CLOUDS_OPT
+    // Preserve total 6-step optical-depth ray length when running 4 steps
+    float step_growth = (step_count == 4u) ? 2.71 : 2.0;
+#else
     const float step_growth = 2.0;
+#endif
 
     float step_length = 0.1 * clouds_cumulus_thickness / float(step_count); // m
 
@@ -222,6 +235,11 @@ CloudsResult draw_cumulus_clouds(
 #if defined PROGRAM_DEFERRED0
     const uint primary_steps_horizon = CLOUDS_CUMULUS_PRIMARY_STEPS_H / 2;
     const uint primary_steps_zenith = CLOUDS_CUMULUS_PRIMARY_STEPS_Z / 2;
+#elif defined TURBO_CLOUDS_OPT
+    const uint primary_steps_horizon
+        = uint(max(24, (CLOUDS_CUMULUS_PRIMARY_STEPS_H * 7) / 10));
+    const uint primary_steps_zenith
+        = uint(max(14, (CLOUDS_CUMULUS_PRIMARY_STEPS_Z * 4) / 5));
 #else
     const uint primary_steps_horizon = CLOUDS_CUMULUS_PRIMARY_STEPS_H;
     const uint primary_steps_zenith = CLOUDS_CUMULUS_PRIMARY_STEPS_Z;
@@ -231,7 +249,7 @@ CloudsResult draw_cumulus_clouds(
         = uint(min(CLOUDS_CUMULUS_LIGHTING_STEPS, 4));
     const uint ambient_steps
         = uint(min(CLOUDS_CUMULUS_AMBIENT_STEPS, 2));
-    const float min_transmittance = 0.015;
+    const float min_transmittance = 0.085;
 #else
     const uint lighting_steps = CLOUDS_CUMULUS_LIGHTING_STEPS;
     const uint ambient_steps = CLOUDS_CUMULUS_AMBIENT_STEPS;

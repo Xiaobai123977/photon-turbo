@@ -143,7 +143,11 @@ float clouds_cumulus_congestus_optical_depth(
     float dither,
     const uint step_count
 ) {
+#ifdef TURBO_CLOUDS_OPT
+    float step_growth = (step_count == 4u) ? 2.71 : 2.0;
+#else
     const float step_growth = 2.0;
+#endif
 
     float step_length
         = 0.1 * clouds_cumulus_congestus_thickness / float(step_count); // m
@@ -231,14 +235,16 @@ CloudsResult draw_cumulus_congestus_clouds(
     //   Raymarching Setup
     // ---------------------
 
-    const uint primary_steps = CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS;
 #ifdef TURBO_CLOUDS_OPT
+    const uint primary_steps
+        = uint(max(14, (CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS * 3) / 4));
     const uint lighting_steps
-        = uint(min(CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS, 3));
+        = uint(min(CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS, 4));
     const uint ambient_steps
-        = uint(min(CLOUDS_CUMULUS_CONGESTUS_AMBIENT_STEPS, 1));
-    const float min_transmittance = 0.015;
+        = uint(min(CLOUDS_CUMULUS_CONGESTUS_AMBIENT_STEPS, 2));
+    const float min_transmittance = 0.085;
 #else
+    const uint primary_steps = CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS;
     const uint lighting_steps = CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS;
     const uint ambient_steps = CLOUDS_CUMULUS_CONGESTUS_AMBIENT_STEPS;
     const float min_transmittance = 0.075;

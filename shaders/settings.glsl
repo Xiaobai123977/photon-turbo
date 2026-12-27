@@ -532,7 +532,13 @@ const float wetnessHalflife         = 70.0;
 //   Miscellaneous
 // -----------------
 
-  #define INFO 2 // [0 1 2 3]
+  #define INFO 2 // [0 1 2 3 4]
+
+// Balanced performance optimizations (enabled by the Ultra Turbo profile)
+//#define TURBO_LPV_OPT
+//#define TURBO_CLOUDS_OPT
+//#define TURBO_LIGHTING_OPT
+//#define TURBO_FOG_OPT
 
   #define DEBUG_VIEW_NONE      0
   #define DEBUG_VIEW_SAMPLER   1
@@ -661,6 +667,18 @@ const float wetnessHalflife         = 70.0;
 #endif
 
 #ifdef PHOTONICS_RESTIR_SOFT_SHADOWS
+#endif
+
+#ifdef TURBO_LPV_OPT
+#endif
+
+#ifdef TURBO_CLOUDS_OPT
+#endif
+
+#ifdef TURBO_LIGHTING_OPT
+#endif
+
+#ifdef TURBO_FOG_OPT
 #endif
 
 #if MC_VERSION > 12111

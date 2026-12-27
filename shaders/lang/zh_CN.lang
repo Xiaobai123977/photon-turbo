@@ -4,6 +4,7 @@ profile.low                            = §e低
 profile.medium                         = §a中
 profile.high                           = §b高
 profile.ultra                          = §d极致
+profile.ultra_turbo                    = §6均衡极致
 
 # Screens
 
@@ -15,6 +16,7 @@ screen.materials                       = 材质
 screen.water                           = 水
 screen.post                            = 后处理
 screen.misc                            = 杂项
+screen.turbo                           = §6性能优化
 
 screen.weather                         = 天气变化
 screen.colored_lights                  = 彩色光源设置
@@ -74,6 +76,18 @@ value.INFO.0                           = §e作者: SixthSurge
 value.INFO.1                           = §a作者: SixthSurge
 value.INFO.2                           = §b作者: SixthSurge
 value.INFO.3                           = §d作者: SixthSurge
+value.INFO.4                           = §6均衡极致优化版
+
+# Turbo optimization settings
+
+option.TURBO_LPV_OPT                   = LPV 3D 缓存优化
+option.TURBO_LPV_OPT.comment           = 将体素彩色光照计算组重排为 4x4x4 空间块，提升 3D 纹理缓存命中率，严格零画质损失。
+option.TURBO_CLOUDS_OPT                = 体积云均衡优化
+option.TURBO_CLOUDS_OPT.comment        = 保留主形体双 3D 噪声细节，在光照散射子循环中跳过冗余高频噪声并保持积分距离不变，同时温和压缩冗余步数。
+option.TURBO_LIGHTING_OPT              = 光照与反射均衡优化
+option.TURBO_LIGHTING_OPT.comment      = 开启 TAA 时利用时空累积精简粗糙 SSR 射线数，并在 96 格以外温和优化软阴影与 SSRT 步数。
+option.TURBO_FOG_OPT                   = 体积雾提前终止
+option.TURBO_FOG_OPT.comment           = 当大气透射率低于极小阈值时提前结束体积雾步进，无可见画质差异。
 
 # World settings
 

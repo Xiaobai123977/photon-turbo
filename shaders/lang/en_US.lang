@@ -4,6 +4,7 @@ profile.low                            = §eLow
 profile.medium                         = §aMedium
 profile.high                           = §bHigh
 profile.ultra                          = §dUltra
+profile.ultra_turbo                    = §6Ultra Turbo
 
 # Screens
 
@@ -16,6 +17,7 @@ screen.water                           = Water
 screen.post                            = Post-Processing
 screen.misc                            = Misc
 screen.mods                            = Mod Options
+screen.turbo                           = §6Performance Turbo
 
 screen.weather                         = Weather 
 screen.colored_lights                  = Colored Lights Settings
@@ -78,6 +80,18 @@ value.INFO.0                           = §eby SixthSurge
 value.INFO.1                           = §aby SixthSurge
 value.INFO.2                           = §bby SixthSurge
 value.INFO.3                           = §dby SixthSurge
+value.INFO.4                           = §6Ultra Turbo
+
+# Turbo optimization settings
+
+option.TURBO_LPV_OPT                   = LPV 3D Cache Layout
+option.TURBO_LPV_OPT.comment           = Reorganizes LPV floodfill workgroups into 4x4x4 spatial tiles for better 3D texture cache locality with zero visual loss.
+option.TURBO_CLOUDS_OPT                = Balanced Volumetric Clouds
+option.TURBO_CLOUDS_OPT.comment        = Keeps dual-Worley primary cloud edges while simplifying optical-depth lighting samples with distance-preserving step growth.
+option.TURBO_LIGHTING_OPT              = Balanced Lighting & SSR
+option.TURBO_LIGHTING_OPT.comment      = Uses single-ray temporally accumulated rough SSR when TAA is enabled and trims distant blocker/SSRT steps beyond 96 blocks.
+option.TURBO_FOG_OPT                   = Volumetric Fog Early-Out
+option.TURBO_FOG_OPT.comment           = Stops volumetric air-fog raymarching early once transmittance falls below 1e-3.
 
 # World settings
 

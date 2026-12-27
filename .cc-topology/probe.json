@@ -51,6 +51,11 @@
       "name": "worker-b-turbo-clouds-glsl-static",
       "status": "passed",
       "note": "Python static checker passed preprocessor nesting and (), [], {} delimiter pairing across cumulus, altocumulus, cumulus_congestus, d1_clouds and d2_clouds_upscaling. GLSL host compilation and GPU image/performance comparison were unavailable; default density evaluation and optical-depth call paths remain behind #else."
+    },
+    {
+      "name": "ultra-turbo-profile-and-zip-validation",
+      "status": "passed",
+      "note": "Added profile.ultra_turbo, [turbo] menu, zh_CN/en_US localization, fixed cloud step_growth distance preservation and non-const GLSL 450 compliance; all 10 modified GLSL/config files passed static validation and packaged into D:/mods/photon_turbo.zip."
     }
   ],
   "passes": {}

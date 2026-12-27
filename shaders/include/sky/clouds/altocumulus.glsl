@@ -227,14 +227,19 @@ CloudsResult draw_altocumulus_clouds(
 #if defined PROGRAM_DEFERRED0
     const uint primary_steps_horizon = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H / 2;
     const uint primary_steps_zenith = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z / 2;
+#elif defined TURBO_CLOUDS_OPT
+    const uint primary_steps_horizon
+        = uint(max(8, (CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H * 3) / 4));
+    const uint primary_steps_zenith
+        = uint(max(5, (CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z * 5) / 6));
 #else
     const uint primary_steps_horizon = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H;
     const uint primary_steps_zenith = CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z;
 #endif
 #ifdef TURBO_CLOUDS_OPT
-    const uint lighting_steps = uint(min(CLOUDS_ALTOCUMULUS_LIGHTING_STEPS, 3));
-    const uint ambient_steps = uint(min(CLOUDS_ALTOCUMULUS_AMBIENT_STEPS, 1));
-    const float min_transmittance = 0.015;
+    const uint lighting_steps = CLOUDS_ALTOCUMULUS_LIGHTING_STEPS;
+    const uint ambient_steps = CLOUDS_ALTOCUMULUS_AMBIENT_STEPS;
+    const float min_transmittance = 0.085;
 #else
     const uint lighting_steps = CLOUDS_ALTOCUMULUS_LIGHTING_STEPS;
     const uint ambient_steps = CLOUDS_ALTOCUMULUS_AMBIENT_STEPS;
