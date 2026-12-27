@@ -321,12 +321,16 @@ vec3 get_specular_reflections(
             = min(8.0 * (1.0 - pow8(1.0 - material.roughness)), 5.0);
 
         vec3 reflection = vec3(0.0);
+        int ray_count = SSR_RAY_COUNT;
+#if defined TURBO_LIGHTING_OPT && defined TAA
+        ray_count = 1;
+#endif
 
-        for (int i = 0; i < SSR_RAY_COUNT; ++i) {
+        for (int i = 0; i < ray_count; ++i) {
             vec2 hash;
             hash.x = interleaved_gradient_noise(
                 gl_FragCoord.xy,
-                frameCounter * SSR_RAY_COUNT + i
+                frameCounter * ray_count + i
             );
             hash.y = interleaved_gradient_noise(
                 gl_FragCoord.xy + vec2(97.0, 23.0),
@@ -372,7 +376,7 @@ vec3 get_specular_reflections(
             reflection += radiance * fresnel * (2.0 * NoL * v2 / v1);
         }
 
-        reflection *= albedo_tint * rcp(float(SSR_RAY_COUNT));
+        reflection *= albedo_tint * rcp(float(ray_count));
         if (any(isnan(reflection))) {
             reflection = vec3(0.0); // don't reflect NaNs
         }

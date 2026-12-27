@@ -195,11 +195,6 @@ void main() {
     // Sample textures
 
     float depth = texelFetch(combined_depth_tex, texel, 0).x;
-    vec4 gbuffer_data_0 = texelFetch(colortex1, texel, 0);
-#if defined NORMAL_MAPPING || defined SPECULAR_MAPPING
-    vec4 gbuffer_data_1 = texelFetch(colortex2, texel, 0);
-#endif
-    vec4 overlays = texelFetch(colortex3, texel, 0);
 
     // Check for LoD terrain
 
@@ -306,6 +301,12 @@ void main() {
         // Apply purkinje shift
         fragment_color = purkinje_shift(fragment_color, vec2(0.0, 1.0));
     } else { // Terrain
+        vec4 gbuffer_data_0 = texelFetch(colortex1, texel, 0);
+#if defined NORMAL_MAPPING || defined SPECULAR_MAPPING
+        vec4 gbuffer_data_1 = texelFetch(colortex2, texel, 0);
+#endif
+        vec4 overlays = texelFetch(colortex3, texel, 0);
+
         // Sample ambient occlusion a while before using it (latency hiding)
 
         vec2 half_res_pos = gl_FragCoord.xy * (0.5 / taau_render_scale) - 0.5;
