@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "id": "shader-system",
+      "name": "Photon shader system",
+      "kind": "subsystem",
+      "summary": "Iris/OptiFine-compatible shader pack",
+      "children": [
+        {
+          "id": "render-programs",
+          "name": "Shared render programs"
+        },
+        {
+          "id": "shader-includes",
+          "name": "Reusable GLSL libraries"
+        },
+        {
+          "id": "dimension-pipelines",
+          "name": "Dimension shader entry points"
+        },
+        {
+          "id": "shader-resources",
+          "name": "Pack configuration and resources"
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "name": "Maintenance and repository support",
+      "kind": "subsystem",
+      "children": [
+        {
+          "id": "maintenance-scripts",
+          "name": "Python maintenance scripts"
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "auxiliary_paths": [
+    ".github/**",
+    "docs/**",
+    "README.md",
+    "LICENSE",
+    "contributing.md",
+    ".clang-format*",
+    ".gitattributes"
+  ]
+}

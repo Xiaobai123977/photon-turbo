@@ -1,0 +1,114 @@
+{
+  "parent": "shader-includes",
+  "nodes": [
+    {
+      "id": "include-core",
+      "name": "Global state and buffer declarations",
+      "code_anchors": [
+        {
+          "path": "shaders/include/buffers.glsl"
+        },
+        {
+          "path": "shaders/include/global.glsl"
+        }
+      ]
+    },
+    {
+      "id": "include-lighting",
+      "name": "Lighting, AO, shadows and LPV",
+      "code_anchors": [
+        {
+          "path": "shaders/include/lighting/*.glsl"
+        },
+        {
+          "path": "shaders/include/lighting/ao/**"
+        },
+        {
+          "path": "shaders/include/lighting/colors/**"
+        },
+        {
+          "path": "shaders/include/lighting/lpv/**"
+        },
+        {
+          "path": "shaders/include/lighting/shadows/**"
+        }
+      ]
+    },
+    {
+      "id": "include-fog",
+      "name": "Fog models",
+      "code_anchors": [
+        {
+          "path": "shaders/include/fog/**"
+        }
+      ]
+    },
+    {
+      "id": "include-sky-weather",
+      "name": "Sky and weather models",
+      "code_anchors": [
+        {
+          "path": "shaders/include/sky/**"
+        },
+        {
+          "path": "shaders/include/weather/**"
+        }
+      ]
+    },
+    {
+      "id": "include-surface",
+      "name": "Surface material helpers",
+      "code_anchors": [
+        {
+          "path": "shaders/include/surface/**"
+        }
+      ]
+    },
+    {
+      "id": "include-post",
+      "name": "Post-processing operators",
+      "code_anchors": [
+        {
+          "path": "shaders/include/post_processing/**"
+        }
+      ]
+    },
+    {
+      "id": "include-utility",
+      "name": "Math and rendering utilities",
+      "code_anchors": [
+        {
+          "path": "shaders/include/utility/**"
+        },
+        {
+          "path": "shaders/include/vertex/**"
+        },
+        {
+          "path": "shaders/include/misc/**"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "include-core",
+      "to": "include-lighting",
+      "label": "shared state"
+    },
+    {
+      "from": "include-utility",
+      "to": "include-surface",
+      "label": "shared helper functions"
+    },
+    {
+      "from": "include-sky-weather",
+      "to": "include-fog",
+      "label": "atmospheric inputs"
+    },
+    {
+      "from": "include-lighting",
+      "to": "include-post",
+      "label": "lighting output"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "maintenance-scripts",
+  "nodes": [
+    {
+      "id": "python-tools",
+      "name": "Python repository maintenance tools",
+      "code_anchors": [
+        {
+          "path": "scripts/**"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "python-tools",
+      "to": "external",
+      "label": "Python 3 execution environment"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "parent": "render-programs",
+  "nodes": [
+    {
+      "id": "program-shadow",
+      "name": "Shadow and voxel passes",
+      "code_anchors": [
+        {
+          "path": "shaders/program/shadow*"
+        }
+      ]
+    },
+    {
+      "id": "program-gbuffers",
+      "name": "G-buffer passes",
+      "code_anchors": [
+        {
+          "path": "shaders/program/gbuffers*"
+        }
+      ]
+    },
+    {
+      "id": "program-deferred",
+      "name": "Deferred stages",
+      "code_anchors": [
+        {
+          "path": "shaders/program/d*"
+        }
+      ]
+    },
+    {
+      "id": "program-composite",
+      "name": "Composite and post-processing stages",
+      "code_anchors": [
+        {
+          "path": "shaders/program/c*"
+        }
+      ]
+    },
+    {
+      "id": "program-final",
+      "name": "Final and cloud preparation",
+      "code_anchors": [
+        {
+          "path": "shaders/program/p0_*"
+        },
+        {
+          "path": "shaders/program/final*"
+        }
+      ]
+    },
+    {
+      "id": "program-mods",
+      "name": "Distant Horizons, Voxy and LPV programs",
+      "code_anchors": [
+        {
+          "path": "shaders/program/voxy*"
+        },
+        {
+          "path": "shaders/program/dh_*"
+        },
+        {
+          "path": "shaders/program/lpv/**"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "program-shadow",
+      "to": "program-gbuffers",
+      "label": "shadow buffers feed geometry passes"
+    },
+    {
+      "from": "program-gbuffers",
+      "to": "program-deferred",
+      "label": "G-buffer inputs"
+    },
+    {
+      "from": "program-deferred",
+      "to": "program-composite",
+      "label": "lighting outputs"
+    },
+    {
+      "from": "program-composite",
+      "to": "program-final",
+      "label": "post-processing output"
+    }
+  ]
+}

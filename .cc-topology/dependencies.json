@@ -1,0 +1,102 @@
+{
+  "dependencies": [
+    {
+      "id": "minecraft-runtime",
+      "name": "Minecraft runtime",
+      "kind": "runtime",
+      "phase": "runtime",
+      "probeability": "platform_only",
+      "note": "Shaderpack host game runtime.",
+      "consumers": [
+        "dimension-overworld",
+        "dimension-nether",
+        "dimension-end"
+      ]
+    },
+    {
+      "id": "iris-optifine",
+      "name": "Iris or OptiFine shader loader",
+      "kind": "runtime",
+      "phase": "runtime",
+      "probeability": "platform_only",
+      "note": "Shader-pack program and property integration.",
+      "consumers": [
+        "program-gbuffers",
+        "shader-config"
+      ]
+    },
+    {
+      "id": "opengl-glsl",
+      "name": "OpenGL and GLSL driver",
+      "kind": "native_lib",
+      "phase": "runtime",
+      "probeability": "platform_only",
+      "note": "GPU-hosted shader compilation and rendering.",
+      "consumers": [
+        "program-shadow",
+        "program-deferred",
+        "program-composite"
+      ]
+    },
+    {
+      "id": "distant-horizons",
+      "name": "Distant Horizons",
+      "kind": "runtime",
+      "phase": "runtime",
+      "probeability": "platform_only",
+      "optional": true,
+      "note": "Optional distant terrain integration.",
+      "consumers": [
+        "program-mods",
+        "dimension-overworld"
+      ]
+    },
+    {
+      "id": "voxy",
+      "name": "Voxy",
+      "kind": "runtime",
+      "phase": "runtime",
+      "probeability": "platform_only",
+      "optional": true,
+      "note": "Optional voxel renderer integration.",
+      "consumers": [
+        "program-mods"
+      ]
+    },
+    {
+      "id": "photonics-mod",
+      "name": "Photonics",
+      "kind": "runtime",
+      "phase": "runtime",
+      "probeability": "platform_only",
+      "optional": true,
+      "note": "Optional Photonics shader integration.",
+      "consumers": [
+        "shader-photonics"
+      ]
+    },
+    {
+      "id": "python3",
+      "name": "Python 3",
+      "kind": "cli",
+      "phase": "dev",
+      "probeability": "local",
+      "note": "Runs repository maintenance scripts.",
+      "consumers": [
+        "python-tools"
+      ]
+    },
+    {
+      "id": "clang-format",
+      "name": "clang-format",
+      "kind": "cli",
+      "phase": "dev",
+      "probeability": "local",
+      "optional": true,
+      "note": "Formatting rules are stored in repository config.",
+      "consumers": [
+        "shader-includes"
+      ]
+    }
+  ]
+}

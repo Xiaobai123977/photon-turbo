@@ -1,0 +1,54 @@
+{
+  "parent": "dimension-pipelines",
+  "nodes": [
+    {
+      "id": "dimension-overworld",
+      "name": "Overworld entry points",
+      "code_anchors": [
+        {
+          "path": "shaders/world0/**"
+        }
+      ]
+    },
+    {
+      "id": "dimension-nether",
+      "name": "Nether entry points",
+      "code_anchors": [
+        {
+          "path": "shaders/world-1/**"
+        }
+      ]
+    },
+    {
+      "id": "dimension-end",
+      "name": "End entry points",
+      "code_anchors": [
+        {
+          "path": "shaders/world1/**"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "dimension-overworld",
+      "to": "render-programs",
+      "label": "selects shared geometry programs"
+    },
+    {
+      "from": "dimension-nether",
+      "to": "render-programs",
+      "label": "selects shared geometry programs"
+    },
+    {
+      "from": "dimension-end",
+      "to": "render-programs",
+      "label": "selects shared geometry programs"
+    },
+    {
+      "from": "dimension-overworld",
+      "to": "include-core",
+      "label": "includes shared GLSL"
+    }
+  ]
+}

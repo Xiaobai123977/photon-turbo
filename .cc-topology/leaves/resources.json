@@ -1,0 +1,66 @@
+{
+  "parent": "shader-resources",
+  "nodes": [
+    {
+      "id": "shader-config",
+      "name": "Shader options and mappings",
+      "code_anchors": [
+        {
+          "path": "shaders/settings.glsl"
+        },
+        {
+          "path": "shaders/ph_lights.json"
+        },
+        {
+          "path": "shaders/colorwheel.properties"
+        },
+        {
+          "path": "shaders/block.properties"
+        },
+        {
+          "path": "shaders/item.properties"
+        },
+        {
+          "path": "shaders/entity.properties"
+        },
+        {
+          "path": "shaders/shaders.properties"
+        }
+      ]
+    },
+    {
+      "id": "shader-photonics",
+      "name": "Photonics integration",
+      "code_anchors": [
+        {
+          "path": "shaders/photonics/**"
+        }
+      ]
+    },
+    {
+      "id": "shader-images",
+      "name": "Image and procedural texture resources",
+      "code_anchors": [
+        {
+          "path": "shaders/image/**"
+        }
+      ]
+    },
+    {
+      "id": "shader-language",
+      "name": "Localized menu strings",
+      "code_anchors": [
+        {
+          "path": "shaders/lang/*.lang"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "shader-photonics",
+      "to": "render-programs",
+      "label": "optional lighting integration"
+    }
+  ]
+}

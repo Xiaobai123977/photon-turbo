@@ -1,0 +1,37 @@
+{
+  "nodes": {
+    "render-programs": {
+      "status": "unprobeable",
+      "note": "Requires Minecraft with a compatible shader loader and GPU."
+    },
+    "shader-includes": {
+      "status": "unprobeable",
+      "note": "GLSL include compilation requires the shader host and GPU context."
+    },
+    "dimension-pipelines": {
+      "status": "unprobeable",
+      "note": "Dimension pipelines require in-game rendering."
+    },
+    "shader-resources": {
+      "status": "probed",
+      "note": "Inspected configuration, Photonics, image and language resource paths."
+    },
+    "maintenance-scripts": {
+      "status": "probed",
+      "note": "Inspected Python maintenance script inventory; scripts were not executed."
+    }
+  },
+  "checks": [
+    {
+      "name": "json-schema-and-anchor-coverage",
+      "status": "passed",
+      "note": "Parsed 8 JSON documents; strict fields and references passed; 623 eligible files covered by code anchors or auxiliary paths, with 0 empty anchors and 0 uncovered files."
+    },
+    {
+      "name": "worker-topology-shallow",
+      "status": "untested",
+      "note": "Initial worker query reported no topology file before initialization."
+    }
+  ],
+  "passes": {}
+}
