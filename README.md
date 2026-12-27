@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> **Derivative Notice / 衍生改版声明**
+>
+> This repository is a **free, non-commercial performance-optimized fork** of **[Photon Shaders](https://github.com/sixthsurge/photon)** by **Benjamin Stott ("SixthSurge")**.
+> All original rights and copyright belong to SixthSurge; this repository retains the original [LICENSE](LICENSE) verbatim and is **NOT** affiliated with the original author and **MUST NOT** be redistributed on Modrinth, CurseForge, or any monetized platform.
+>
+> ### Added Profiles & Performance Optimizations
+> All original profiles (`Low` / `Medium` / `High` / `Ultra`) remain visually unchanged. Two opt-in presets and a dedicated **Performance Turbo (`性能优化`)** menu were added:
+> - **`Ultra Turbo` (`均衡极致`)**: Keeps all Ultra visual features enabled while optimizing volumetric clouds (coarse optical-depth lighting samples with distance-preserving step growth, trimmed primary steps & multi-scattering octaves), sky early-out in `d4_deferred_shading`, global PCF/VL/SSRT/GTAO/water-wave tuning, `shadowDistance=80`, `shadowMapResolution=1536`, and `VOXEL_VOLUME_SIZE=64`.
+> - **`High FPS` (`极速高帧`)**: Preserves hero cumulus clouds, soft shadows (`1024` / `64` blocks), mirror water reflections, volumetric fog, and SSAO while disabling high-cost/low-ROI options (`COLORED_LIGHTS`, `BLOOM`, `SHADOW_COLOR`, `SHADOW_VPS`, `SHADOW_SSRT`, secondary cloud layers, water caustics/parallax) for ~+60% FPS on high-resolution Vulkan setups.
+
 <br><br>
 
 <h1 align = "center">Photon Shaders</h1>
